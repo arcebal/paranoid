@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover is required so env(safe-area-inset-*) works on iOS notches -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0d0a1a" />
+  <meta name="description" content="A little something... for Paranoid." />
+  <title>For Paranoid</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    =========================================================
+    OPENING SCREEN
+    First tap opens the letter AND initializes audio.
+    =========================================================
+  -->
+  <section id="opening" class="opening" aria-label="Opening screen">
+    <div class="opening-inner">
+      <div class="opening-emoji" aria-hidden="true">💌</div>
+      <p class="opening-sub">A little something&hellip;</p>
+      <h1 class="opening-title">For Paranoid</h1>
+      <button id="openLetterBtn" class="open-btn" type="button">Open Letter</button>
+    </div>
+  </section>
+
+  <!--
+    =========================================================
+    CARD EXPERIENCE
+    The .deck holds the stack of cards. Cards are generated
+    dynamically in script.js from the CARDS array so content
+    is easy to edit in one place.
+    =========================================================
+  -->
+  <main id="experience" class="experience" hidden aria-label="Thank you letter">
+    <div id="deck" class="deck" aria-live="polite"></div>
+
+    <!-- Navigation controls -->
+    <nav class="nav" aria-label="Card navigation">
+      <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous card">&#8592;</button>
+      <span id="counter" class="counter" aria-live="polite">1 / 15</span>
+      <button id="nextBtn" class="nav-btn" type="button" aria-label="Next card">&#8594;</button>
+    </nav>
+  </main>
+
+  <!--
+    =========================================================
+    AUDIO ELEMENTS
+    ---------------------------------------------------------
+    Drop your local audio files into assets/music/ and update
+    the filenames below to match. Suggested mapping:
+
+      Music #1  -> Card 3 only        (playful "WAIT")
+      Music #2  -> Cards 4-8          (emotional; starts ~13.5s)
+      Music #3  -> Card 11 only       (punchline "imISSUE")
+      Music #4  -> Card 15            (final signature)
+
+    Original YouTube references (for your own downloading):
+      Music #1: https://youtu.be/6yrdS4tIP9U
+      Music #2: https://youtu.be/hs9yejwtr74   (start ~13.5s)
+      Music #3: https://youtu.be/OXXoI2MF-Gs
+      Music #4: https://youtu.be/ZuJ-mqi55Z8
+    =========================================================
+  -->
+  <!-- TODO: replace src filenames with your actual files in assets/music/ -->
+  <audio id="music1" preload="auto" playsinline src="assets/music/music1.mp3"></audio>
+  <audio id="music2" preload="auto" playsinline src="assets/music/music2.mp3"></audio>
+  <audio id="music3" preload="auto" playsinline src="assets/music/music3.mp3"></audio>
+  <audio id="music4" preload="auto" playsinline src="assets/music/music4.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

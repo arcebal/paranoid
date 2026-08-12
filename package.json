@@ -1,0 +1,12 @@
+{
+  "name": "paranoid-thank-you",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "serve -p 3000 -L .",
+    "start": "serve -p 3000 -L ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
